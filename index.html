@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berry Catch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-content">
+                <h1>Berry Catch</h1>
+                <div class="loading-bar-container">
+                    <div class="loading-bar" id="loadingBar"></div>
+                </div>
+                <p id="loadingText">Loading...</p>
+            </div>
+        </div>
+        
+        <div class="start-screen hidden" id="startScreen">
+            <div class="start-content">
+                <h1>BERRY CATCH</h1>
+                <p>Catch berries, avoid pinecones!</p>
+                <button class="start-button" id="startButton">START GAME</button>
+                <button class="tutorial-button" id="tutorialButton">TUTORIAL</button>
+            </div>
+        </div>
+        
+        <div class="tutorial-screen hidden" id="tutorialScreen">
+            <div class="tutorial-content">
+                <h1>TUTORIAL</h1>
+                <div class="instructions">
+                    <h3>How to Play:</h3>
+                    <p>• Use ↑ ↓ ← → arrow keys to move the fairy</p>
+                    <p>• OR use touch controls on mobile devices</p>
+                    <p>• Catch berries for points</p>
+                    <p>• Avoid pinecones</p>
+                    <p>• Collect 3 berries in a row for combo</p>
+                    <p>• Press P to pause</p>
+                </div>
+                <button class="start-button" id="startFromTutorial">START GAME</button>
+            </div>
+        </div>
+        
+        <div class="game-screen hidden" id="gameScreen">
+            <div class="ui-container">
+                <div class="score-display">Berries: <span id="score">0</span></div>
+                <div class="level-display">Level: <span id="level">1</span></div>
+                <div class="life-display">Life: <span id="life">9</span></div>
+            </div>
+            
+            <canvas id="gameCanvas" width="1280" height="720"></canvas>
+            
+            <div class="combo-display" id="comboDisplay">Combo: <span id="comboCount">0</span></div>
+            <div class="powerup-display hidden" id="powerupDisplay"></div>
+            <div class="dizzy-display hidden" id="dizzyDisplay"></div>
+            <div class="energy-container">
+                <div class="energy-bar" id="energyBar"></div>
+            </div>
+            
+            <div class="touch-controls hidden" id="touchControls">
+                <div class="touch-left-group">
+                    <button class="touch-button up" id="upButton">↑</button>
+                    <div class="touch-left-row">
+                        <button class="touch-button left" id="leftButton">←</button>
+                        <button class="touch-button down" id="downButton">↓</button>
+                    </div>
+                </div>
+                <button class="touch-button right" id="rightButton">→</button>
+            </div>
+        </div>
+        
+        <div class="game-over-screen hidden" id="gameOverScreen">
+            <div class="game-over-content">
+                <h1 id="gameOverTitle">GAME OVER</h1>
+                <div class="stats">
+                    <p>Final Score: <span id="finalScore">0</span></p>
+                    <p>Level Reached: <span id="finalLevel">1</span></p>
+                    <p>Berries Collected: <span id="finalBerries">0</span></p>
+                    <p>Pinecones Hit: <span id="finalPinecones">0</span></p>
+                </div>
+                <button class="restart-button" id="restartButton">PLAY AGAIN</button>
+            </div>
+        </div>
+        
+        <div class="pause-screen hidden" id="pauseScreen">
+            <div class="pause-content">
+                <h1>PAUSED</h1>
+                <button class="resume-button" id="resumeButton">RESUME</button>
+                <button class="restart-button" id="pauseRestartButton">RESTART</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
